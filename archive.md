@@ -1,52 +1,28 @@
 ---
-layout: page
+layout: collection
 title: 时间归档
+description: 按年份回溯每一次记录，从最初的环境搭建到最近的问题排查。
 permalink: /archive/
 ---
-
-# 按时间归档
 
 {% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
 
 {% for year in posts_by_year %}
-## {{ year.name }}年 ({{ year.items.size }}篇)
-<ul class="archive-list">
-  {% for post in year.items %}
-  <li>
-    <span class="post-date">{{ post.date | date: "%m月%d日" }}</span>
-    <a href="{{ post.url }}">{{ post.title }}</a>
-    {% if post.categories %}
-    <span class="post-categories">
-      [{% for category in post.categories %}{{ category }}{% unless forloop.last %}, {% endunless %}{% endfor %}]
-    </span>
-    {% endif %}
-  </li>
-  {% endfor %}
-</ul>
+<section class="year-section">
+  <div class="year-head">
+    <h2 class="year-title">{{ year.name }}</h2>
+    <span class="year-count">{{ year.items.size }} 篇</span>
+  </div>
+
+  <ul class="timeline">
+    {% for post in year.items %}
+    <li class="timeline-item">
+      <span class="timeline-dot" aria-hidden="true"></span>
+      <time class="timeline-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%m.%d" }}</time>
+      <a class="timeline-title" href="{{ post.url }}">{{ post.title }}</a>
+      <span class="post-cat">{{ post.categories | first }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
 {% endfor %}
-
-<style>
-.archive-list {
-  list-style: none;
-  padding: 0;
-}
-
-.archive-list li {
-  margin: 8px 0;
-  padding: 5px 0;
-  border-bottom: 1px solid #eaecef;
-}
-
-.post-date {
-  display: inline-block;
-  width: 70px;
-  color: #586069;
-  font-weight: bold;
-}
-
-.post-categories {
-  font-size: 0.8em;
-  color: #6a737d;
-  margin-left: 10px;
-}
-</style>

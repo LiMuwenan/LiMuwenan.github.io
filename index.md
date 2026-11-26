@@ -1,91 +1,41 @@
 ---
-layout: home
+layout: collection
 title: 欢迎来到我的知识库
-description: 这里是我用 Markdown 记录的所有内容
+description: 用 Markdown 记录的技术笔记与思考，按主题整理，按时间沉淀。
 ---
 
-## 快速导航
+<section class="section">
+  <h2 class="section-title">快速导航</h2>
 
-<div class="nav-cards">
-  <div class="nav-card">
-    <h3><a href="/categories/">📁 分类目录</a></h3>
-    <p>按分类浏览所有文章</p>
-  </div>
-  <div class="nav-card">
-    <h3><a href="/archive/">📅 时间归档</a></h3>
-    <p>按发布时间浏览文章</p>
-  </div>
-</div>
+  <a class="index-link" href="{{ '/categories/' | relative_url }}">
+    <span class="index-no">01</span>
+    <span class="index-body">
+      <span class="index-name">文章目录</span>
+      <span class="index-meta">按主题浏览 · {{ site.categories.size }} 个分类</span>
+    </span>
+    <i class="bi bi-arrow-up-right index-arrow" aria-hidden="true"></i>
+  </a>
 
-<style>
-.recent-post {
-  margin: 20px 0;
-  padding: 15px;
-  border: 1px solid #e1e4e8;
-  border-radius: 6px;
-  background: #fff;
-}
+  <a class="index-link" href="{{ '/archive/' | relative_url }}">
+    <span class="index-no">02</span>
+    <span class="index-body">
+      <span class="index-name">时间归档</span>
+      <span class="index-meta">按年份回溯 · {{ site.posts.size }} 篇记录</span>
+    </span>
+    <i class="bi bi-arrow-up-right index-arrow" aria-hidden="true"></i>
+  </a>
+</section>
 
-.post-info {
-  margin: 5px 0 10px 0;
-  font-size: 0.9em;
-  color: #586069;
-}
+<section class="section">
+  <h2 class="section-title">最近更新</h2>
 
-.date {
-  font-weight: bold;
-}
-
-.categories {
-  margin-left: 10px;
-}
-
-.category-tag {
-  display: inline-block;
-  background: #f1f8ff;
-  color: #0366d6;
-  padding: 2px 8px;
-  border-radius: 12px;
-  font-size: 0.8em;
-  margin-right: 5px;
-}
-
-.post-description {
-  color: #586069;
-  font-style: italic;
-  margin: 10px 0 0 0;
-}
-
-.nav-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 20px;
-  margin: 30px 0;
-}
-
-.nav-card {
-  padding: 20px;
-  background: #f6f8fa;
-  border-radius: 8px;
-  text-align: center;
-  border: 1px solid #e1e4e8;
-}
-
-.nav-card h3 {
-  margin: 0 0 10px 0;
-}
-
-.nav-card h3 a {
-  color: #0366d6;
-  text-decoration: none;
-}
-
-.nav-card h3 a:hover {
-  text-decoration: underline;
-}
-
-.nav-card p {
-  margin: 0;
-  color: #586069;
-}
-</style>
+  <ul class="post-list">
+    {% for post in site.posts limit: 6 %}
+    <li class="post-row">
+      <time class="post-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+      <a class="post-title" href="{{ post.url }}">{{ post.title }}</a>
+      <span class="post-cat">{{ post.categories | first }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

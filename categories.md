@@ -1,67 +1,27 @@
 ---
-layout: page
+layout: collection
 title: 文章目录
+description: 所有内容按主题归类，从基础设施到数据库适配，逐篇沉淀。
 permalink: /categories/
 ---
 
-# 文章目录
-
-这里是我所有的知识整理，按分类组织。
-
 {% for category in site.categories %}
-## {{ category[0] }} ({{ category[1].size }}篇)
-<div class="category-posts">
-  {% for post in category[1] %}
-  <div class="post-item">
-    <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
-    <div class="post-meta">
-      <span class="date">{{ post.date | date: "%Y年%m月%d日" }}</span>
-      {% if post.description %}
-      <span class="description">- {{ post.description }}</span>
-      {% endif %}
-    </div>
+<section class="cat-section">
+  <div class="cat-head">
+    <h2 class="cat-name">{{ category[0] }}</h2>
+    <span class="cat-count">{{ category[1].size }} 篇</span>
   </div>
-  {% endfor %}
-</div>
+
+  <ul class="post-list">
+    {% for post in category[1] %}
+    <li class="post-row">
+      <time class="post-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+      <a class="post-title" href="{{ post.url }}">{{ post.title }}</a>
+      {% if post.description %}
+      <span class="post-desc">{{ post.description }}</span>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
 {% endfor %}
-
-<style>
-.category-posts {
-  margin: 20px 0;
-  border-left: 3px solid #0366d6;
-  padding-left: 15px;
-}
-
-.post-item {
-  margin: 15px 0;
-  padding: 10px;
-  background: #f6f8fa;
-  border-radius: 5px;
-}
-
-.post-item h3 {
-  margin: 0 0 5px 0;
-}
-
-.post-item h3 a {
-  color: #0366d6;
-  text-decoration: none;
-}
-
-.post-item h3 a:hover {
-  text-decoration: underline;
-}
-
-.post-meta {
-  font-size: 0.9em;
-  color: #586069;
-}
-
-.date {
-  font-weight: bold;
-}
-
-.description {
-  font-style: italic;
-}
-</style>
