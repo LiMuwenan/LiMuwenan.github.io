@@ -26,37 +26,60 @@ body {
 }
 
 .content h1 {
-    color: #084298;
-    margin-bottom: 10px;
+    color: #1a3a8f;
+    font-size: 1.95rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    margin: 2.6rem 0 1.1rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid #e8e6e1;
+}
+
+.content > h1:first-child {
+    margin-top: 0;
 }
 
 .content h2 {
-    color: #0a58ca;
-    margin-bottom: 10px;
+    color: #2b4fbf;
+    font-size: 1.45rem;
+    font-weight: 650;
+    line-height: 1.4;
+    margin: 2.2rem 0 0.9rem;
 }
 
 .content h3 {
-    color: #0d6efd;
-    margin-bottom: 10px;
+    color: #3d5fc4;
+    font-size: 1.16rem;
+    font-weight: 650;
+    line-height: 1.5;
+    margin: 1.8rem 0 0.75rem;
 }
 
 .content h4 {
-    color: #3d8bfd;
-    margin-bottom: 10px;
+    color: #5574c9;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.6rem;
 }
 
 .content h5 {
-    color: #3d8bfd;
-    margin-bottom: 10px;
+    color: #6b86cf;
+    font-size: 0.98rem;
+    font-weight: 600;
+    margin: 1.3rem 0 0.5rem;
 }
 
 .content p {
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
-    line-height: 1.5;
+    font-size: 0.94rem;
+    line-height: 1.8;
+    color: #334155;
+    margin: 0.8rem 0 1.2rem;
 }
 
 .content li {
-    line-height: 2;
+    font-size: 0.93rem;
+    line-height: 1.9;
 }
 
 .content blockquote {
@@ -92,39 +115,143 @@ body {
     margin-bottom: 0;
 }
 
-.content pre {
-    margin: 0;
-    max-width: 100%;
-    /* 防止代码块溢出 */
-}
-
-.content pre code {
-    display: block;
-    border-radius: 8px;
-    padding: 15px;
+/* ---------- 代码块容器：与正文拉开距离，相邻块明显区分 ---------- */
+.content div.highlighter-rouge {
+    position: relative;
+    margin: 1.9rem 0;
+    border-radius: 10px;
     background: #212529;
-    color: #f8f9fa;
-    /* 提高代码可读性 */
-    width: 100%;
-    max-width: 100%;
-    /* 防止代码溢出 */
-    overflow-x: auto;
-    /* 代码过长时允许水平滚动 */
-    white-space: pre;
-    /* 保持原始格式 */
-    line-height: 1.5;
-    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-    box-sizing: border-box;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+    overflow: hidden;
 }
 
+.content div.highlighter-rouge + div.highlighter-rouge {
+    margin-top: 2.7rem;
+}
+
+.content div.highlighter-rouge .highlight {
+    margin: 0;
+}
+
+.content div.highlighter-rouge pre.highlight {
+    margin: 0;
+    padding: 2.7rem 1.25rem 1.25rem;
+    background: transparent;
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+.content div.highlighter-rouge pre.highlight code {
+    display: block;
+    padding: 0;
+    background: transparent;
+    color: #d6dbe3;
+    font-family: 'JetBrains Mono', 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.86rem;
+    line-height: 1.75;
+    white-space: pre;
+    tab-size: 4;
+}
+
+/* 语言标签（纯 CSS，来自 Rouge 的 language-* class） */
+.content div.highlighter-rouge::before {
+    content: "text";
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    padding: 5px 14px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7a8593;
+    background: rgba(255, 255, 255, 0.035);
+    border-bottom-left-radius: 8px;
+    pointer-events: none;
+}
+
+.content div.language-bash::before { content: "bash"; }
+.content div.language-sh::before { content: "shell"; }
+.content div.language-shell::before { content: "shell"; }
+.content div.language-yaml::before { content: "yaml"; }
+.content div.language-yml::before { content: "yaml"; }
+.content div.language-nginx::before { content: "nginx"; }
+.content div.language-json::before { content: "json"; }
+.content div.language-python::before { content: "python"; }
+.content div.language-java::before { content: "java"; }
+.content div.language-sql::before { content: "sql"; }
+.content div.language-xml::before { content: "xml"; }
+.content div.language-html::before { content: "html"; }
+.content div.language-javascript::before { content: "javascript"; }
+.content div.language-css::before { content: "css"; }
+.content div.language-dockerfile::before { content: "dockerfile"; }
+
+/* ---------- Rouge 语法高亮 ---------- */
+.content div.highlighter-rouge .c,
+.content div.highlighter-rouge .c1,
+.content div.highlighter-rouge .cm,
+.content div.highlighter-rouge .cp { color: #7a8593; font-style: italic; }
+
+.content div.highlighter-rouge .k,
+.content div.highlighter-rouge .kc,
+.content div.highlighter-rouge .kd,
+.content div.highlighter-rouge .kn,
+.content div.highlighter-rouge .kp,
+.content div.highlighter-rouge .kr,
+.content div.highlighter-rouge .kt { color: #c792ea; }
+
+.content div.highlighter-rouge .s,
+.content div.highlighter-rouge .s1,
+.content div.highlighter-rouge .s2,
+.content div.highlighter-rouge .sb,
+.content div.highlighter-rouge .sc,
+.content div.highlighter-rouge .sd,
+.content div.highlighter-rouge .se,
+.content div.highlighter-rouge .sh,
+.content div.highlighter-rouge .si,
+.content div.highlighter-rouge .sx { color: #a5d6a7; }
+
+.content div.highlighter-rouge .m,
+.content div.highlighter-rouge .mi,
+.content div.highlighter-rouge .mf,
+.content div.highlighter-rouge .mh,
+.content div.highlighter-rouge .mo { color: #f5a97f; }
+
+.content div.highlighter-rouge .n,
+.content div.highlighter-rouge .na,
+.content div.highlighter-rouge .nb,
+.content div.highlighter-rouge .nc,
+.content div.highlighter-rouge .nf,
+.content div.highlighter-rouge .ni,
+.content div.highlighter-rouge .nn,
+.content div.highlighter-rouge .nx { color: #82aaff; }
+
+.content div.highlighter-rouge .nv,
+.content div.highlighter-rouge .no,
+.content div.highlighter-rouge .vc,
+.content div.highlighter-rouge .vg,
+.content div.highlighter-rouge .vi { color: #ffcb6b; }
+
+.content div.highlighter-rouge .nt { color: #f07178; }
+.content div.highlighter-rouge .o,
+.content div.highlighter-rouge .ow { color: #c3e88d; }
+.content div.highlighter-rouge .p,
+.content div.highlighter-rouge .pi { color: #9aa5b1; }
+.content div.highlighter-rouge .err { color: #ff6b6b; }
+.content div.highlighter-rouge .gd { color: #ff6b6b; }
+.content div.highlighter-rouge .gi { color: #a5d6a7; }
+.content div.highlighter-rouge .gh { color: #82aaff; }
+.content div.highlighter-rouge .gu { color: #c792ea; }
+
+/* 行内代码：柔和蓝紫，替代刺眼的粉色 */
 .content code:not(pre code) {
-    /* 行内代码样式 */
     padding: 2px 6px;
-    background: #e9ecef;
-    color: #e83e8c;
-    border-radius: 3px;
-    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-    font-size: 0.9em;
+    background: #f0effb;
+    color: #4f46b8;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.88em;
 }
 
 .content hr {
