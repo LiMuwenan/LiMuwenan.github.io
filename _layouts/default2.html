@@ -211,10 +211,16 @@
             border-radius: var(--radius);
             box-shadow: var(--shadow-card);
             transform: translateY(-70px);
-            transition: transform 0.18s ease-out;
+            /* 视差由 JS 每帧更新，不加过渡以免跟手延迟 */
+            transition: none;
             max-width: 920px;
             margin-left: auto;
             margin-right: auto;
+        }
+
+        /* 侧栏与内容卡一起上浮，避免顶着 banner 下沿 */
+        .row > aside {
+            margin-top: -70px;
         }
 
         .content > h1:first-child {
@@ -465,6 +471,10 @@
                 justify-content: flex-start;
             }
 
+            .row > aside {
+                margin-top: 0;
+            }
+
             .toc-rail {
                 margin-bottom: 18px;
             }
@@ -634,9 +644,42 @@
             var ticking = false;
             var ringLength = 188.5;
             var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            var BASE_OFFSET = 70;
+            var PARALLAX_RATE = 0.12;
+            var PARALLAX_MAX = 90;
 
             function clamp(value, min, max) {
                 return Math.min(Math.max(value, min), max);
+            }
+
+            // 内容卡随滚动继续上移，形成视差；移动端与减少动态效果时保持基础偏移
+            function contentOffsetAt(y) {
+                if (reduceMotion.matches || window.innerWidth < 992) return -BASE_OFFSET;
+                return -BASE_OFFSET - Math.min(Math.max(y, 0) * PARALLAX_RATE, PARALLAX_MAX);
+            }
+
+            function updateParallax() {
+                if (!content) return;
+                content.style.transform = 'translateY(' + contentOffsetAt(window.scrollY || 0) + 'px)';
+            }
+
+            // 跳转目录时反推滚动位置，抵消视差带来的标题偏移
+            function scrollToHeading(heading) {
+                if (!heading) return;
+                var navHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 62;
+                var desired = navHeight + 18;
+                var currentY = window.scrollY || 0;
+                var layoutTop = heading.getBoundingClientRect().top + currentY - contentOffsetAt(currentY);
+                var target = layoutTop + contentOffsetAt(currentY) - desired;
+                for (var i = 0; i < 6; i++) {
+                    var next = layoutTop + contentOffsetAt(target) - desired;
+                    if (Math.abs(next - target) < 0.5) {
+                        target = next;
+                        break;
+                    }
+                    target = next;
+                }
+                window.scrollTo({ top: Math.max(0, target), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
             }
 
             function slugify(text) {
@@ -687,9 +730,11 @@
                         link.setAttribute('data-target', heading.id);
                         link.textContent = heading.textContent.trim();
                         link.title = heading.textContent.trim();
-                        link.addEventListener('click', function () {
+                        link.addEventListener('click', function (event) {
+                            event.preventDefault();
                             closeNav();
                             setActive(heading.id);
+                            scrollToHeading(heading);
                         });
                         frag.appendChild(link);
                     });
@@ -740,6 +785,7 @@
                 if (ticking) return;
                 ticking = true;
                 requestAnimationFrame(function () {
+                    updateParallax();
                     updateActiveHeading();
                     updateProgress();
                     updateNavState();
