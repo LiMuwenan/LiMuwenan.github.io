@@ -192,6 +192,16 @@
             font-size: clamp(1.8rem, 4vw, 2.8rem);
         }
 
+        .banner-text .banner-summary {
+            max-width: 660px;
+            margin: 16px auto 0;
+            font-size: clamp(0.9rem, 1.4vw, 1rem);
+            font-weight: 400;
+            line-height: 1.75;
+            color: rgba(255, 255, 255, 0.92);
+            text-shadow: 0 1px 12px rgba(15, 23, 42, 0.35);
+        }
+
         .banner-text .h6 {
             display: flex;
             flex-wrap: wrap;
@@ -202,6 +212,23 @@
 
         .banner-text .h6 span {
             padding: 3px 0 !important;
+        }
+
+        .banner-text .banner-meta {
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .banner-text .banner-tags {
+            margin-top: 6px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .banner-text .banner-meta i,
+        .banner-text .banner-tags i {
+            opacity: 0.85;
         }
 
         /* ---------- 文章卡片 ---------- */
@@ -557,21 +584,53 @@
         <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
     </nav>
 
+    {% comment %}摘要：优先 front matter description，否则取正文首个 <p> 段落（自动跳过标题与代码块）{% endcomment %}
+    {% if page.description %}
+        {% assign banner_summary = page.description %}
+    {% else %}
+        {% assign content_parts = page.content | split: '<p>' %}
+        {% if content_parts.size > 1 %}
+            {% assign banner_summary = content_parts[1] | split: '</p>' | first | strip_html | strip_newlines | strip | truncate: 120, '…' %}
+        {% endif %}
+    {% endif %}
+
+    {% comment %}阅读时长：按 <pre> 切分剔除代码块，仅按正文文字估算（中文约 350 字/分钟）{% endcomment %}
+    {% assign segments = page.content | split: '<pre' %}
+    {% assign plain_text = segments[0] %}
+    {% for seg in segments %}
+        {% unless forloop.first %}
+            {% assign after_code = seg | split: '</pre>' | last %}
+            {% assign plain_text = plain_text | append: after_code %}
+        {% endunless %}
+    {% endfor %}
+    {% assign char_count = plain_text | strip_html | strip_newlines | strip | size %}
+    {% assign read_minutes = char_count | plus: 349 | divided_by: 350 %}
+    {% if read_minutes < 1 %}{% assign read_minutes = 1 %}{% endif %}
+
     <header class="hero">
         <div class="banner">
             <div class="mask">
                 <div class="banner-text">
                     <div class="h2 fw-bold">{{ page.title }}</div>
-                    <div class="h6 fw-normal">
+                    {% if banner_summary %}
+                    <p class="banner-summary">{{ banner_summary }}</p>
+                    {% endif %}
+                    <div class="h6 fw-normal banner-meta">
                         {% if page.author %}
                         <span class="p-2"><i class="bi bi-pen"></i> {{ page.author }}</span>
                         {% endif %}
                         {% if page.date %}
                         <span class="p-2"><i class="bi bi-calendar-week"></i> {{ page.date | date: "%Y-%m-%d" }}</span>
                         {% endif %}
+                        {% if page.categories and page.categories.size > 0 %}
+                        {% for cat in page.categories %}
+                        <span class="p-2"><i class="bi bi-folder2-open"></i> {{ cat }}</span>
+                        {% endfor %}
+                        {% endif %}
+                        <span class="p-2"><i class="bi bi-clock"></i> 约 {{ read_minutes }} 分钟</span>
                     </div>
                     {% if page.tags and page.tags.size > 0 %}
-                    <div class="h6 fw-normal">
+                    <div class="h6 fw-normal banner-tags">
                         {% for tag in page.tags %}
                         <span class="p-2"><i class="bi bi-tag-fill"></i> {{ tag }}</span>
                         {% endfor %}

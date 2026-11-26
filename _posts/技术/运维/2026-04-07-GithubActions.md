@@ -1,5 +1,5 @@
 ---
-layout: default2
+layout: article
 title: "Github Actions使用"
 date: 2026-04-07
 categories: ['运维']

@@ -1,5 +1,5 @@
 ---
-layout: default2
+layout: article
 title: "Linux 跨网段 ping 不通？7 步排查方法论"
 date: 2026-11-16
 categories: ['Linux']
